@@ -1,10 +1,10 @@
 package exithandler;
 
-public class SystemExitException extends SecurityException {
+public class SystemExitException extends RuntimeException {
 
     private final int statusCode;
 
-    SystemExitException(int statusCode) {
+    public SystemExitException(int statusCode) {
         this.statusCode = statusCode;
     }
 

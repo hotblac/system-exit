@@ -1,13 +1,25 @@
+import exithandler.ExitHandler;
 import exithandler.SystemExitException;
-import exithandler.SystemExitExtension;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-@ExtendWith(SystemExitExtension.class)
 class ExitWithCodeTest {
+
+    @BeforeAll
+    static void beforeAll() {
+        // Replace exit behaviour with an exception
+        ExitWithCode.exitHandler = exitCode -> {throw new SystemExitException(exitCode);};
+    }
+
+    @AfterAll
+    static void afterAll() {
+        // Reset the exitHandler
+        ExitWithCode.exitHandler = ExitHandler.SYSTEM_EXIT;
+    }
 
     @Test
     public void noArgs_exitsNormally() {
